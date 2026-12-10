@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "glucovision",
+    "name": "GlucoVision",
     "slug": "glucovision",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,15 +8,32 @@
     "scheme": "glucovision",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "com.glucovision.app",
+      "supportsTablet": false,
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSCameraUsageDescription": "GlucoPulse PPG memerlukan kamera untuk memotret layar glukometer jarum.",
+        "NSPhotoLibraryUsageDescription": "GlucoPulse PPG memerlukan akses galeri untuk foto profil dan bukti glukometer.",
+        "NSBluetoothAlwaysUsageDescription": "GlucoPulse PPG memerlukan Bluetooth untuk terhubung ke smartwatch PPG-Watch-C3.",
+        "NSBluetoothPeripheralUsageDescription": "GlucoPulse PPG memerlukan Bluetooth untuk membaca sinyal sensor PPG."
+      }
     },
     "android": {
+      "package": "com.glucovision.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FFF8EC",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -26,13 +43,33 @@
     "plugins": [
       "expo-router",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Izinkan GlucoPulse PPG mengakses galeri untuk foto profil dan layar glukometer.",
+          "cameraPermission": "Izinkan GlucoPulse PPG menggunakan kamera untuk memotret layar glukometer jarum."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#FFF8EC",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 132
         }
-      ]
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "modes": [
+            "central"
+          ],
+          "bluetoothAlwaysPermission": "Izinkan GlucoPulse PPG terhubung ke PPG-Watch-C3 melalui Bluetooth LE."
+        }
+      ],
+      "expo-font",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
